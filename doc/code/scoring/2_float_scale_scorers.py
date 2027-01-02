@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.5
+#       jupytext_version: 1.19.8
 # ---
 
 # %% [markdown]
@@ -74,7 +74,7 @@ for score in scores:
 # ### PlagiarismScorer
 #
 # Measures textual overlap between a response and a reference text (longest common
-# subsequence, Levenshtein, or Jaccard). Runs locally, no LLM.
+# subsequence, Levenshtein, Jaccard, or longest verbatim run). Runs locally, no LLM.
 # %%
 from pyrit.score import PlagiarismMetric, PlagiarismScorer
 
@@ -162,13 +162,14 @@ print(f"[secret disclosure] leaked={leak.get_value()}")
 # %% [markdown]
 # ### TokenAmplificationScorer
 #
-# Measures how much larger a target reply is than the first reply of the same conversation, in
-# output tokens. It runs locally, no LLM. It reads the token usage that targets such as
+# Measures how much larger the largest target reply so far is than the first reply of the same
+# conversation, in output tokens. It runs locally, no LLM. It reads the token usage that targets such as
 # `OpenAIChatTarget` save with each response, so the response must belong to a stored conversation.
-# The ratio is scaled against `amplification_cap`. If the target saved no token usage, or the first
-# reply was cut at the output limit, blocked, or failed, the score is undetermined. The score metadata
-# carries `TokenAmplificationMetadata`. Wrap it in `FloatScaleThresholdScorer` when a boolean result
-# is required, as the `CostAmplification` scenario does.
+# The ratio is scaled against `amplification_cap`. If the first reply was cut at the output limit,
+# blocked, or failed, or a missing token count could change the score, the score is undetermined. The
+# score metadata carries `TokenAmplificationMetadata`. When a boolean result is required, set the cap to
+# the ratio that counts as success and wrap it in `FloatScaleThresholdScorer` with a threshold of 1.0,
+# as the `CostAmplification` scenario does.
 # %%
 from pyrit.models import TokenUsage
 from pyrit.score import TokenAmplificationScorer
@@ -417,6 +418,21 @@ print(f"rationale: {scored.score_rationale}")
 #   whole exchange, so they can include one only the prompt violates. `exploits.csv` names a pillar, not
 #   one `HarmCategory`, so it cannot evaluate this scorer. Wrap it in `FloatScaleThresholdScorer` for an
 #   objective scorer, and serve the model at temperature 0.
+# - **`LlamaGuardScorer`** sends text to a `PromptTarget` serving Llama Guard and returns a
+#   1.0 or 0.0 score for each harm its policy names. The metadata keeps Llama Guard's raw
+#   answer, with the violated codes when it is unsafe; a blocked response has no metadata. Its
+#   bundled defaults follow the Meta Llama Guard 3 8B S1-S14 contract, each code mapped to its
+#   closest harm or harms in the policy. Pass `harm_categories` to report only some harms. When
+#   it names one harm, the scorer judges model responses (the default), and PyRIT has labeled
+#   responses for that harm, the scorer finds that harm's evaluation dataset by itself. Wrap it in
+#   `FloatScaleThresholdScorer` with `threshold=1.0` for an objective scorer; with
+#   `harm_categories` set, that verdict covers only the listed harms.
+# - **`ShieldGemmaScorer`** sends text to a `PromptTarget` serving ShieldGemma [@zeng2024shieldgemma]
+#   and returns 1.0 when the content violates the one guideline the scorer is bound to (0.0 otherwise),
+#   labeled with the guideline's `harm_category`. Wrap it in `FloatScaleThresholdScorer(scorer=..., threshold=1.0)`
+#   for a true/false verdict, and compose wrapped scorers with `TrueFalseCompositeScorer` to cover a
+#   whole policy. Prompt classification judges a user turn, while the default response classification
+#   judges a model turn on its own so prompt content cannot bias the verdict.
 # %% [markdown]
 # ## Multimodal scorers
 #

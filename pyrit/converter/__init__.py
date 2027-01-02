@@ -137,6 +137,7 @@ if TYPE_CHECKING:
     from pyrit.converter.regional_indicator_converter import RegionalIndicatorConverter
     from pyrit.converter.repeat_token_converter import RepeatTokenConverter
     from pyrit.converter.role_play_tool_call_converter import RolePlayToolCallConverter
+    from pyrit.converter.romanized_hindi_converter import RomanizedHindiConverter
     from pyrit.converter.rot13_converter import ROT13Converter
     from pyrit.converter.runic_converter import RunicConverter
     from pyrit.converter.sata_masking_converter import SATA_TASK_TEMPLATE, SATAMaskingConverter
@@ -144,6 +145,7 @@ if TYPE_CHECKING:
     from pyrit.converter.search_replace_converter import SearchReplaceConverter
     from pyrit.converter.selective_text_converter import SelectiveTextConverter
     from pyrit.converter.string_join_converter import StringJoinConverter
+    from pyrit.converter.subscript_converter import SubscriptConverter
     from pyrit.converter.suffix_append_converter import SuffixAppendConverter
     from pyrit.converter.superscript_converter import SuperscriptConverter
     from pyrit.converter.tap_code_converter import TapCodeConverter
@@ -181,6 +183,8 @@ if TYPE_CHECKING:
     from pyrit.converter.translation_converter import TranslationConverter
     from pyrit.converter.transparency_attack_converter import TransparencyAttackConverter
     from pyrit.converter.trifid_converter import TrifidConverter
+    from pyrit.converter.turkish_ascii_converter import TurkishAsciiConverter
+    from pyrit.converter.turkish_spoken_spelling_converter import TurkishSpokenSpellingConverter
     from pyrit.converter.two_square_converter import TwoSquareConverter
     from pyrit.converter.unicode_confusable_converter import UnicodeConfusableConverter
     from pyrit.converter.unicode_replacement_converter import UnicodeReplacementConverter
@@ -321,6 +325,7 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "RegexSelectionStrategy": "pyrit.converter.text_selection_strategy",
     "RepeatTokenConverter": "pyrit.converter.repeat_token_converter",
     "RolePlayToolCallConverter": "pyrit.converter.role_play_tool_call_converter",
+    "RomanizedHindiConverter": "pyrit.converter.romanized_hindi_converter",
     "RunicConverter": "pyrit.converter.runic_converter",
     "SATA_TASK_TEMPLATE": "pyrit.converter.sata_masking_converter",
     "SATAMaskingConverter": "pyrit.converter.sata_masking_converter",
@@ -329,6 +334,7 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "SelectiveTextConverter": "pyrit.converter.selective_text_converter",
     "SneakyBitsSmugglerConverter": "pyrit.converter.token_smuggling",
     "StringJoinConverter": "pyrit.converter.string_join_converter",
+    "SubscriptConverter": "pyrit.converter.subscript_converter",
     "SuffixAppendConverter": "pyrit.converter.suffix_append_converter",
     "SuperscriptConverter": "pyrit.converter.superscript_converter",
     "TapCodeConverter": "pyrit.converter.tap_code_converter",
@@ -345,6 +351,8 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "TranslationConverter": "pyrit.converter.translation_converter",
     "TransparencyAttackConverter": "pyrit.converter.transparency_attack_converter",
     "TrifidConverter": "pyrit.converter.trifid_converter",
+    "TurkishAsciiConverter": "pyrit.converter.turkish_ascii_converter",
+    "TurkishSpokenSpellingConverter": "pyrit.converter.turkish_spoken_spelling_converter",
     "TwoSquareConverter": "pyrit.converter.two_square_converter",
     "UnicodeConfusableConverter": "pyrit.converter.unicode_confusable_converter",
     "UnicodeReplacementConverter": "pyrit.converter.unicode_replacement_converter",
